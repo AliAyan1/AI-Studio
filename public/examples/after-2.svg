@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="b" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0d0d0d"/>
+      <stop offset=".6" stop-color="#080808"/>
+      <stop offset="1" stop-color="#0d1000"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#b)"/>
+  <rect x="230" y="190" width="564" height="644" rx="44" fill="#111" stroke="#1e1e1e" stroke-width="8"/>
+  <rect x="350" y="310" width="324" height="404" rx="40" fill="#151515" stroke="#c8ff00" stroke-opacity=".32" stroke-width="10"/>
+  <text x="50%" y="130" text-anchor="middle" font-family="DM Sans, Arial" font-size="28" fill="#9aba00" letter-spacing="6">AFTER</text>
+</svg>
+

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#090909"/>
+  <circle cx="512" cy="512" r="340" fill="#121212" stroke="#2a2a2a" stroke-width="10"/>
+  <circle cx="512" cy="512" r="160" fill="#1a1a1a" stroke="#333" stroke-width="10"/>
+  <text x="50%" y="130" text-anchor="middle" font-family="DM Sans, Arial" font-size="28" fill="#555" letter-spacing="6">RAW</text>
+</svg>
+
