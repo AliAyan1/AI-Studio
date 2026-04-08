@@ -17,7 +17,7 @@ export function GenerateButton({
   onClick: () => void
 }) {
   const label =
-    status === 'loading' ? 'GENERATING... ~12s' : status === 'success' ? 'GENERATED!' : 'GENERATE SHOT'
+    status === 'loading' ? 'GENERATING…' : status === 'success' ? 'GENERATED!' : 'GENERATE SHOT'
 
   return (
     <motion.button

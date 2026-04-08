@@ -5,36 +5,10 @@ import type { StylePreset, StylePresetItem } from '@/types'
 import { Card } from '@/components/ui/Card'
 
 const PRESETS: StylePresetItem[] = [
-  {
-    id: 'cinematic',
-    label: 'Cinematic Dark',
-    suffix: 'cinematic lighting, dark studio, dramatic shadows, 4k',
-    description: 'Dramatic shadows + premium studio vibe'
-  },
-  {
-    id: 'white-studio',
-    label: 'Clean White',
-    suffix: 'white studio background, soft box lighting, minimal, professional',
-    description: 'Ecommerce-ready, clean & minimal'
-  },
-  {
-    id: 'lifestyle',
-    label: 'Lifestyle',
-    suffix: 'lifestyle photography, natural light, editorial, magazine',
-    description: 'Natural light, editorial mood'
-  },
-  {
-    id: 'luxury',
-    label: 'Luxury',
-    suffix: 'gold accents, marble surface, ultra premium, high end',
-    description: 'High-end, campaign-level look'
-  },
-  {
-    id: 'gradient',
-    label: 'Gradient',
-    suffix: 'gradient background, vibrant colors, modern product photo',
-    description: 'Bold colors + modern backdrop'
-  }
+  { id: 'luxury', label: 'Luxury Dark', description: 'Dramatic studio, premium shadows' },
+  { id: 'minimal', label: 'Minimal Clean', description: 'Bright, simple, catalog-ready' },
+  { id: 'nature', label: 'Natural Organic', description: 'Soft daylight, earthy tones' },
+  { id: 'neon', label: 'Neon Vibrant', description: 'Bold color, high-energy backdrop' }
 ]
 
 export function StyleSelector({
@@ -69,7 +43,7 @@ export function StyleSelector({
                 </div>
                 <div
                   className={cn(
-                    'mt-0.5 h-4 w-4 rounded-full border',
+                    'mt-0.5 h-4 w-4 shrink-0 rounded-full border',
                     active ? 'border-accent bg-accent' : 'border-border bg-black'
                   )}
                   aria-hidden
@@ -82,4 +56,3 @@ export function StyleSelector({
     </Card>
   )
 }
-

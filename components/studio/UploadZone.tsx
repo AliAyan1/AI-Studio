@@ -4,7 +4,19 @@ import * as React from 'react'
 import { useDropzone } from 'react-dropzone'
 import { ImageUp, X } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
-import { cn, toBase64 } from '@/lib/utils'
+import { cn } from '@/lib/utils'
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const result = reader.result as string
+      resolve(result.split(',')[1] || '')
+    }
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
+}
 
 const MAX_BYTES = 10 * 1024 * 1024
 
@@ -38,7 +50,7 @@ export function UploadZone({
     onDrop: async (accepted) => {
       const f = accepted[0]
       if (!f) return
-      const b64 = await toBase64(f)
+      const b64 = await fileToBase64(f)
       onChange(f, b64, f.type || null)
     }
   })

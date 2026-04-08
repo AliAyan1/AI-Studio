@@ -49,7 +49,9 @@ export function ResultViewer({
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button
                 variant="primary"
-                onClick={() => downloadBase64Image(result!.image, `amrah-${(result!.style || 'shot')}.png`)}
+                onClick={() =>
+                  downloadBase64Image(result!.image, `plaincode-${result!.style ?? 'shot'}.png`)
+                }
               >
                 <Download className="mr-2 h-4 w-4" /> DOWNLOAD PNG
               </Button>
@@ -74,8 +76,11 @@ export function ResultViewer({
 
             <div className="rounded-xl border border-border bg-surface-2 p-4 text-sm">
               <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
-                <Meta label="Style" value={result!.style} />
-                <Meta label="Prompt" value={result!.prompt} />
+                <Meta label="Style" value={result!.style ?? '—'} />
+                <Meta
+                  label="Custom prompt"
+                  value={result!.customPrompt?.trim() ? result!.customPrompt : '—'}
+                />
                 <Meta
                   label="Time"
                   value={result!.generationTime ? `${(result!.generationTime / 1000).toFixed(1)}s` : '—'}
@@ -110,7 +115,7 @@ function EmptyState() {
         <Camera className="h-5 w-5 text-accent" />
       </div>
       <p className="mt-4 text-sm font-medium text-text">Your generated shot will appear here</p>
-      <p className="mt-1 text-sm text-muted">Upload an image (optional), pick a style, then generate.</p>
+      <p className="mt-1 text-sm text-muted">Upload a product photo, pick a style, then generate.</p>
     </div>
   )
 }
@@ -122,7 +127,7 @@ function LoadingState() {
         <div className="aspect-square w-full animate-pulse bg-gradient-to-br from-black/10 via-white/5 to-black/10" />
       </div>
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-muted">Generating your shot... ~12 seconds</p>
+        <p className="text-sm text-muted">Generating your shot…</p>
         <div className="h-2 w-40 overflow-hidden rounded-full border border-border bg-black/20">
           <div className="h-full w-1/2 animate-pulse bg-accent/70" />
         </div>
@@ -135,8 +140,7 @@ function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-[11px] font-medium tracking-[0.28em] text-muted uppercase">{label}</p>
-      <p className="mt-1 line-clamp-2 text-sm text-text">{value}</p>
+      <p className="mt-1 line-clamp-3 text-sm text-text">{value}</p>
     </div>
   )
 }
-

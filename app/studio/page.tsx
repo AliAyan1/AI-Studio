@@ -6,7 +6,7 @@ import { generateShot } from '@/lib/generate'
 import type { GenerationPayload, GenerationResult, GenerationStatus, StylePreset } from '@/types'
 import { Card } from '@/components/ui/Card'
 import { UploadZone } from '@/components/studio/UploadZone'
-import { PromptInput } from '@/components/studio/PromptInput'
+import { CustomPromptField } from '@/components/studio/CustomPromptField'
 import { StyleSelector } from '@/components/studio/StyleSelector'
 import { GenerateButton } from '@/components/studio/GenerateButton'
 import { ResultViewer } from '@/components/studio/ResultViewer'
@@ -15,7 +15,6 @@ type StudioState = {
   file: File | null
   imageBase64: string | null
   imageType: string | null
-  product: string
   customPrompt: string
   style: StylePreset
   status: GenerationStatus
@@ -26,7 +25,6 @@ type StudioState = {
 
 type Action =
   | { type: 'setFile'; file: File | null; imageBase64: string | null; imageType: string | null }
-  | { type: 'setProduct'; product: string }
   | { type: 'setCustomPrompt'; customPrompt: string }
   | { type: 'setStyle'; style: StylePreset }
   | { type: 'start'; payload: GenerationPayload }
@@ -38,9 +36,8 @@ const initialState: StudioState = {
   file: null,
   imageBase64: null,
   imageType: null,
-  product: '',
   customPrompt: '',
-  style: 'cinematic',
+  style: 'luxury',
   status: 'idle',
   result: null,
   error: null,
@@ -57,8 +54,6 @@ function reducer(state: StudioState, action: Action): StudioState {
         imageType: action.imageType,
         error: null
       }
-    case 'setProduct':
-      return { ...state, product: action.product, error: null }
     case 'setCustomPrompt':
       return { ...state, customPrompt: action.customPrompt }
     case 'setStyle':
@@ -79,17 +74,16 @@ function reducer(state: StudioState, action: Action): StudioState {
 export default function StudioPage() {
   const [state, dispatch] = React.useReducer(reducer, initialState)
 
-  const canGenerate = state.product.trim().length > 0 && state.status !== 'loading'
+  const hasImage = Boolean(state.imageBase64 && state.imageBase64.length > 0)
+  const canGenerate = hasImage && state.status !== 'loading'
 
   async function onGenerate(payloadOverride?: GenerationPayload) {
-    if (!canGenerate) return
+    if (!hasImage || state.status === 'loading') return
 
     const payload: GenerationPayload =
       payloadOverride ??
       ({
-        product: state.product.trim(),
-        image: state.imageBase64 ?? undefined,
-        imageType: state.imageType ?? undefined,
+        imageBase64: state.imageBase64!,
         style: state.style,
         customPrompt: state.customPrompt.trim() || undefined
       } satisfies GenerationPayload)
@@ -100,8 +94,8 @@ export default function StudioPage() {
       dispatch({ type: 'success', result: res })
       toast.success('Generated!')
       setTimeout(() => dispatch({ type: 'resetStatus' }), 900)
-    } catch (e: any) {
-      const msg = e?.message || 'Generation failed'
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Generation failed'
       dispatch({ type: 'error', error: msg })
       toast.error(msg)
     }
@@ -116,7 +110,7 @@ export default function StudioPage() {
             GENERATE
             <span className="text-accent"> SHOTS</span>
           </h1>
-          <p className="mt-2 text-sm text-muted">Upload a product image, pick a style, and generate a campaign-ready shot.</p>
+          <p className="mt-2 text-sm text-muted">Upload your product photo, choose a style, then generate.</p>
         </Card>
 
         <UploadZone
@@ -124,14 +118,12 @@ export default function StudioPage() {
           onChange={(file, imageBase64, imageType) => dispatch({ type: 'setFile', file, imageBase64, imageType })}
         />
 
-        <PromptInput
-          product={state.product}
-          customPrompt={state.customPrompt}
-          onProductChange={(v) => dispatch({ type: 'setProduct', product: v })}
-          onCustomPromptChange={(v) => dispatch({ type: 'setCustomPrompt', customPrompt: v })}
-        />
-
         <StyleSelector value={state.style} onChange={(s) => dispatch({ type: 'setStyle', style: s })} />
+
+        <CustomPromptField
+          value={state.customPrompt}
+          onChange={(v) => dispatch({ type: 'setCustomPrompt', customPrompt: v })}
+        />
 
         <GenerateButton
           disabled={!canGenerate}
@@ -160,4 +152,3 @@ export default function StudioPage() {
     </div>
   )
 }
-
